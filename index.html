@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendar</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2320212a'/%3E%3Ccircle cx='22' cy='22' r='7' fill='%23ef866f'/%3E%3Ccircle cx='42' cy='22' r='7' fill='%23fff'/%3E%3Ccircle cx='22' cy='42' r='7' fill='%23fff'/%3E%3Ccircle cx='42' cy='42' r='7' fill='%238da7df'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Calendar home">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span>Calen</span>
+        </a>
+
+        <button class="create-button" id="createEvent">
+          <span class="plus">+</span>
+          <span>Create</span>
+        </button>
+
+        <nav class="side-nav" aria-label="Calendar views">
+          <button class="nav-item active" data-view="month">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5.5 4h13A2.5 2.5 0 0 1 21 6.5v12a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-12A2.5 2.5 0 0 1 5.5 4Z"/></svg>
+            <span>Calendar</span>
+          </button>
+          <button class="nav-item" data-view="agenda">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+            <span>Agenda</span>
+          </button>
+          <button class="nav-item" data-view="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            <span>Search</span>
+          </button>
+        </nav>
+
+        <div class="mini-calendar">
+          <div class="mini-header">
+            <strong id="miniTitle"></strong>
+            <div>
+              <button class="mini-arrow" id="miniPrev" aria-label="Previous month">‹</button>
+              <button class="mini-arrow" id="miniNext" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="mini-weekdays">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div class="mini-grid" id="miniGrid"></div>
+        </div>
+
+        <div class="calendars">
+          <div class="section-title">
+            <span>My calendars</span>
+            <button aria-label="Calendar settings">•••</button>
+          </div>
+          <label><input type="checkbox" checked /><span class="dot coral"></span>Personal</label>
+          <label><input type="checkbox" checked /><span class="dot blue"></span>Work</label>
+          <label><input type="checkbox" checked /><span class="dot green"></span>Health</label>
+        </div>
+
+        <div class="profile">
+          <div class="avatar">JD</div>
+          <div>
+            <strong>Jordan Davis</strong>
+            <span>jordan@example.com</span>
+          </div>
+          <button aria-label="Profile options">•••</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="today-button" id="todayButton">Today</button>
+          <div class="month-navigation">
+            <button class="arrow-button" id="prevMonth" aria-label="Previous month">‹</button>
+            <button class="arrow-button" id="nextMonth" aria-label="Next month">›</button>
+          </div>
+          <h1 id="monthTitle"></h1>
+          <div class="top-actions">
+            <button class="icon-button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+            </button>
+            <button class="icon-button" aria-label="Settings">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2H12.2V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.4 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H6v-2.6h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L7.4 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V13.6H21a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="calendar-wrap" aria-label="Month calendar">
+          <div class="weekday-row">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="eventDialog">
+      <form method="dialog" id="eventForm">
+        <div class="dialog-header">
+          <h2>New event</h2>
+          <button value="cancel" class="close-button" aria-label="Close">×</button>
+        </div>
+        <label>Event name<input type="text" id="eventName" required placeholder="Add a title" /></label>
+        <label>Date<input type="date" id="eventDate" required /></label>
+        <label>Calendar
+          <select id="eventCalendar">
+            <option value="coral">Personal</option>
+            <option value="blue">Work</option>
+            <option value="green">Health</option>
+          </select>
+        </label>
+        <div class="dialog-actions">
+          <button value="cancel" class="cancel-button">Cancel</button>
+          <button value="default" id="saveEvent" class="save-button">Save event</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
