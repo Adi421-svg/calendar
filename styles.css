@@ -167,6 +167,37 @@ button { color: inherit; cursor: pointer; }
 .event-pill { height: 25px; min-width: 0; padding: 5px 7px; border-radius: 5px; background: #f7dcd6; color: #8d594f; font-size: 9px; line-height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .event-pill.blue { background: #dde5f5; color: #5d719e; } .event-pill.green { background: #dcece6; color: #557f70; } .event-pill.coral { background: #f7dcd6; color: #8d594f; }
 
+.visits-page { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; overflow: auto; padding: 34px 40px; }
+.visits-page[hidden] { display: none; }
+.visits-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 25px; border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0 0 8px; color: #a09fa8; font-size: 9px; font-weight: 700; letter-spacing: 0.13em; }
+.visits-heading h2 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-size: 34px; font-weight: 400; }
+.visits-description { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+.schedule-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 15px; border: 0; border-radius: 9px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.schedule-button span { font-size: 20px; font-weight: 400; line-height: 1; }
+.visits-content { min-height: 0; }
+.visits-list { display: grid; gap: 12px; max-width: 780px; padding: 24px 0; }
+.visit-card { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.visit-date { display: grid; place-items: center; align-content: center; width: 52px; height: 58px; border-radius: 10px; background: #f7dcd6; color: #8d594f; }
+.visit-date span:first-child { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.visit-date span:last-child { margin-top: 1px; font-family: "Instrument Serif", Georgia, serif; font-size: 25px; line-height: 1; }
+.visit-details { min-width: 0; }
+.visit-details h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.visit-meta { display: flex; flex-wrap: wrap; gap: 6px 13px; color: var(--muted); font-size: 11px; }
+.visit-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.visit-actions { display: flex; align-items: center; gap: 8px; }
+.join-button { display: inline-flex; align-items: center; justify-content: center; min-height: 35px; padding: 0 12px; border-radius: 8px; background: #dcece6; color: #477362; font-size: 11px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.join-button:hover { background: #cce4da; }
+.delete-visit { width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #aaa9b1; font-size: 18px; }
+.delete-visit:hover { background: #f7f7f9; color: #8d594f; }
+.visits-empty { display: grid; justify-items: center; align-content: center; min-height: 330px; padding: 35px 20px; text-align: center; }
+.visits-empty[hidden] { display: none; }
+.empty-icon { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 15px; border-radius: 16px; background: #f7dcd6; color: #a76e61; }
+.empty-icon svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.visits-empty h3 { margin: 0; font-size: 14px; }
+.visits-empty p { max-width: 280px; margin: 8px 0 18px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.schedule-button.secondary { min-height: 36px; border: 1px solid #dfdee5; background: #fff; color: var(--ink); }
+
 dialog { width: min(420px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 16px; box-shadow: 0 24px 70px rgba(31, 31, 42, 0.22); }
 dialog::backdrop { background: rgba(37, 36, 48, 0.28); backdrop-filter: blur(3px); }
 form { padding: 22px; }
@@ -176,6 +207,7 @@ form { padding: 22px; }
 form label { display: grid; gap: 7px; margin-bottom: 14px; color: #777781; font-size: 12px; font-weight: 600; }
 form input, form select { width: 100%; height: 42px; padding: 0 11px; border: 1px solid #dfdee5; border-radius: 8px; background: #fff; color: var(--ink); outline: none; }
 form input:focus, form select:focus { border-color: #8da7df; box-shadow: 0 0 0 3px rgba(141, 167, 223, 0.12); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 .cancel-button, .save-button { height: 39px; padding: 0 14px; border-radius: 8px; font-size: 12px; font-weight: 600; }
 .cancel-button { border: 1px solid #dfdee5; background: #fff; }
@@ -186,12 +218,21 @@ form input:focus, form select:focus { border-color: #8da7df; box-shadow: 0 0 0 3
   .sidebar { padding-inline: 14px; }
   .topbar { padding-inline: 18px; }
   .topbar h1 { font-size: 25px; }
+  .visits-page { padding: 28px 20px; }
 }
 
 @media (max-width: 680px) {
-  .app-shell { display: block; height: auto; min-height: 100vh; }
-  .sidebar { display: none; }
-  .main { grid-template-rows: 70px minmax(650px, calc(100vh - 70px)); }
+  .app-shell { display: flex; flex-direction: column; height: auto; min-height: 100vh; }
+  .sidebar { display: flex; flex: 0 0 56px; flex-direction: row; align-items: center; height: 56px; min-height: 56px; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .brand { margin: 0; font-size: 22px; }
+  .create-button { order: 3; width: 36px; height: 36px; margin: 0 0 0 auto; padding: 0; justify-content: center; }
+  .create-button .plus { margin: 0; }
+  .create-button span:last-child { display: none; }
+  .side-nav { order: 2; display: flex; gap: 1px; margin: 0 0 0 8px; }
+  .nav-item { height: 34px; gap: 5px; padding: 0 7px; font-size: 10px; }
+  .nav-item svg { width: 15px; height: 15px; }
+  .mini-calendar, .calendars, .profile { display: none; }
+  .main { flex: 1; min-height: calc(100vh - 56px); grid-template-rows: 70px minmax(600px, calc(100vh - 126px)); }
   .topbar { padding: 0 12px; }
   .topbar h1 { font-size: 22px; }
   .today-button { padding-inline: 10px; }
@@ -204,4 +245,13 @@ form input:focus, form select:focus { border-color: #8da7df; box-shadow: 0 0 0 3
   .day-cell { padding: 7px 3px 3px; }
   .day-number { width: 22px; height: 22px; }
   .event-pill { padding-inline: 4px; font-size: 8px; }
+  .visits-page { padding: 22px 14px; }
+  .visits-heading { align-items: flex-start; flex-direction: column; }
+  .visits-heading h2 { font-size: 30px; }
+  .schedule-button { min-height: 38px; }
+  .visit-card { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .visit-date { width: 46px; height: 52px; }
+  .visit-details h3 { font-size: 13px; }
+  .visit-actions { grid-column: 2; justify-content: flex-start; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
 }

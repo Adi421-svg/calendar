@@ -22,10 +22,14 @@
           <span>Create</span>
         </button>
 
-        <nav class="side-nav" aria-label="Calendar views">
+        <nav class="side-nav" aria-label="Calendar pages">
           <button class="nav-item active" data-view="month">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5.5 4h13A2.5 2.5 0 0 1 21 6.5v12a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-12A2.5 2.5 0 0 1 5.5 4Z"/></svg>
             <span>Calendar</span>
+          </button>
+          <button class="nav-item" data-view="visits">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+            <span>Web visits</span>
           </button>
           <button class="nav-item" data-view="agenda">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
@@ -74,7 +78,7 @@
       <main class="main">
         <header class="topbar">
           <button class="today-button" id="todayButton">Today</button>
-          <div class="month-navigation">
+          <div class="month-navigation" id="monthNavigation">
             <button class="arrow-button" id="prevMonth" aria-label="Previous month">‹</button>
             <button class="arrow-button" id="nextMonth" aria-label="Next month">›</button>
           </div>
@@ -89,11 +93,35 @@
           </div>
         </header>
 
-        <section class="calendar-wrap" aria-label="Month calendar">
+        <section class="calendar-wrap" id="calendarPage" aria-label="Month calendar">
           <div class="weekday-row">
             <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
           </div>
           <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+
+        <section class="visits-page" id="visitsPage" aria-labelledby="visitsHeading" hidden>
+          <div class="visits-heading">
+            <div>
+              <p class="eyebrow">YOUR ONLINE APPOINTMENTS</p>
+              <h2 id="visitsHeading">Web visits</h2>
+              <p class="visits-description">Keep your online meetings and appointments in one place.</p>
+            </div>
+            <button class="schedule-button" id="scheduleVisit">
+              <span aria-hidden="true">+</span> Schedule a visit
+            </button>
+          </div>
+          <div class="visits-content">
+            <div class="visits-list" id="visitsList"></div>
+            <div class="visits-empty" id="visitsEmpty" hidden>
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+              </div>
+              <h3>No visits scheduled yet</h3>
+              <p>Add an online appointment to see its date, guest, and meeting link here.</p>
+              <button class="schedule-button secondary" id="scheduleFirstVisit">Schedule your first visit</button>
+            </div>
+          </div>
         </section>
       </main>
     </div>
@@ -116,6 +144,26 @@
         <div class="dialog-actions">
           <button value="cancel" class="cancel-button">Cancel</button>
           <button value="default" id="saveEvent" class="save-button">Save event</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="visitDialog">
+      <form method="dialog" id="visitForm">
+        <div class="dialog-header">
+          <h2>Schedule a web visit</h2>
+          <button value="cancel" class="close-button" aria-label="Close">×</button>
+        </div>
+        <label>Visit name<input type="text" id="visitName" required maxlength="100" placeholder="e.g. Project check-in" /></label>
+        <div class="form-row">
+          <label>Date<input type="date" id="visitDate" required /></label>
+          <label>Time<input type="time" id="visitTime" required /></label>
+        </div>
+        <label>Guest<input type="text" id="visitGuest" required maxlength="100" placeholder="Guest name" /></label>
+        <label>Meeting link<input type="url" id="visitLink" required placeholder="https://..." /></label>
+        <div class="dialog-actions">
+          <button value="cancel" class="cancel-button">Cancel</button>
+          <button value="default" id="saveVisit" class="save-button">Save visit</button>
         </div>
       </form>
     </dialog>
